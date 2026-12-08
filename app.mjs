@@ -96,6 +96,7 @@ function playClip(clip) {
 
 function roundProgress() {
   const rounds = $('rounds');
+  rounds.dataset.progress = (game.finished ? game.rounds.length : game.position + 1) + ' / ' + game.rounds.length;
   rounds.setAttribute('aria-label', game.finished ? 'Все ' + game.rounds.length + ' заданий выполнены' :
     'Задание ' + (game.position + 1) + ' из ' + game.rounds.length);
   rounds.replaceChildren(...game.rounds.map((_, index) => {

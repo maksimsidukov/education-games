@@ -270,9 +270,28 @@ button:focus-visible, a:focus-visible { outline: 3px solid #3e704e; outline-offs
   background: linear-gradient(180deg, var(--tint), #fffdf6 82%);
   text-align: center;
 }
-.game-title { margin: 0; font: 800 clamp(2rem, 6cqw, 3.9rem)/1.04 var(--round-font); letter-spacing: -.065em; }
-.prompt { margin: 12px auto; font-size: clamp(1.03rem, 3cqw, 1.55rem); font-weight: 700; }
-.replay { color: var(--accent); margin-bottom: 10px; }
+.game-title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.round-info, .round-result { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.round-info { flex: 1; text-align: center; }
+.round-result:has(#feedback:empty):not(:has(button:not([hidden]),a:not([hidden]))),
+.stage-actions:not(:has(:not([hidden]))), .feedback:empty,
+.game-view:has(#next:not([hidden])) .round-info { display: none; }
+.prompt { margin: 0; font-size: clamp(1rem, 2cqw, 1.28rem); font-weight: 700; }
+.replay { color: var(--accent); flex: none; }
+.game-top :is(#check,.feedback,.sound-clue) { margin: 0; }
+.game-top .feedback { min-height: 0; }
+.game-top .stage-actions { min-height: 0; }
+.game-top :is(.back-link,.rounds) { flex-shrink: 0; }
+@container screen (max-width: 860px) {
+  .game-top { gap: 6px; }
+  .rounds::before { content: attr(data-progress); font-weight: 700; white-space: nowrap; color: var(--accent); }
+  .rounds i { display: none; }
+  .replay { font-size: 0; gap: 0; min-width: 44px; padding-inline: 8px; }
+}
+@container screen (max-width: 500px) {
+  .game-top { flex-wrap: wrap; }
+  .round-info { flex-basis: 50%; }
+}
 .sound-clue { margin: 2px 0 6px; color: var(--accent); font-weight: 700; }
 .choices {
   display: grid;

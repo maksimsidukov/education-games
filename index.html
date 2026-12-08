@@ -65,9 +65,6 @@
       <section id="game" class="game-view" aria-labelledby="game-title" hidden>
         <div class="game-top">
           <a href="#" data-route="home" class="pill back-link"><span aria-hidden="true">▦</span> Все игры</a>
-          <div class="rounds" id="rounds" role="img"></div>
-        </div>
-        <div class="stage">
           <div class="round-info">
             <h1 class="game-title" id="game-title" tabindex="-1"></h1>
             <p class="prompt" id="prompt"></p>
@@ -77,7 +74,6 @@
             </button>
             <p class="sound-clue" id="sound-clue" hidden></p>
           </div>
-          <div id="activity"></div>
           <div class="round-result">
             <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
             <button class="primary" id="check" type="button" hidden>Проверить</button>
@@ -87,6 +83,10 @@
               <a class="pill" id="finish-home" data-route="home" href="#" hidden>Все игры</a>
             </div>
           </div>
+          <div class="rounds" id="rounds" role="img"></div>
+        </div>
+        <div class="stage">
+          <div id="activity"></div>
         </div>
       </section>
     </main>

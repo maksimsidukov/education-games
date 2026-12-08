@@ -39,19 +39,17 @@
   }
   .shell:has(#game:not([hidden])) :is(.wordmark, #install, .sound-label) { display: none; }
   .game-view { max-width: none; }
-  .game-top { height: 52px; margin: 0; padding-right: 58px; }
+  .game-top { min-height: 52px; margin: 0; padding-right: 58px; }
   #sound-toggle, .back-link { min-width: 44px; min-height: 44px; }
   .game-view .stage {
     --field-height: calc(100cqh - 84px);
-    display: grid; grid-template-columns: minmax(138px, 27%) minmax(0, 1fr);
-    grid-template-rows: 1fr 1fr; column-gap: 12px;
+    display: grid; grid-template-columns: minmax(0, 1fr); align-content: center;
     min-height: calc(100cqh - 60px); padding: 8px; border-radius: 20px;
   }
-  .round-info { grid-area: 1 / 1; align-self: end; }
-  .round-result { grid-area: 2 / 1; align-self: start; }
-  #activity { grid-area: 1 / 2 / 3; align-self: center; min-width: 0; }
-  .game-title { font-size: clamp(1.3rem, 3.2cqw, 2rem); }
-  .prompt { margin: 8px 0; font-size: 1rem; }
+  #activity { min-width: 0; }
+  .prompt { font-size: 1rem; }
+  .round-result { flex-wrap: wrap; gap: 4px; }
+  .game-top .primary { min-height: 44px; padding: 6px 12px; }
   .feedback { min-height: 0; margin: 6px 0; }
   .stage-actions { min-height: 0; gap: 5px; }
   .choices { width: min(100%, 480px); margin-block: 6px; gap: 6px; }
