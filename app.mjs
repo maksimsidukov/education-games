@@ -2,6 +2,7 @@ import { games, createGame, play, nextRound, selectModel } from './games.mjs';
 import { modelPicture, showAssembly, showModelMenu } from './builder.mjs';
 import { models } from './models.mjs';
 import { showDragon } from './dragon.mjs';
+import { showMaze } from './maze.mjs';
 
 const $ = id => document.getElementById(id);
 const home = $('home');
@@ -33,6 +34,7 @@ const coverArt = {
   carrots: '<span>🥕</span><span>🥕</span><b>✦</b>',
   cards: '<span>🌻</span><span>🍎</span><b>✧</b>',
   'shadow-pictures': '<span>🐇</span><span>🐇</span><b>✦</b>',
+  'maze-cover': '<i class="maze-cover-path"></i><span>🐇</span><span>🥕</span>',
 };
 
 for (const [id, { title, skill, art }] of Object.entries(games)) {
@@ -185,8 +187,9 @@ function renderRound(announce = false) {
   }
 
   $('prompt').textContent = round.prompt;
-  if (id === 'dragon') {
-    cleanUpRound = showDragon(activity, round, submitChoice);
+  if (id === 'dragon' || id === 'maze') {
+    const show = id === 'dragon' ? showDragon : showMaze;
+    cleanUpRound = show(activity, round, submitChoice);
     roundProgress();
     if (announce) speak(round.clip);
     return;

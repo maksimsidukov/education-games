@@ -1,4 +1,5 @@
 import { models } from './models.mjs';
+import { mazeRounds, walk } from './maze.mjs';
 
 export const games = {
   colors: { title: 'Найди цвет', skill: 'Цвета и формы', art: 'color-pieces' },
@@ -9,6 +10,7 @@ export const games = {
   shadows: { title: 'Найди тень', skill: 'Силуэты', art: 'shadow-pictures' },
   builder: { title: 'Собери фигурку', skill: 'Конструктор', art: 'model-cover' },
   dragon: { title: 'Дракон и вулкан', skill: 'Ловкость', art: 'dragon-cover' },
+  maze: { title: 'Заячьи тропинки', skill: 'Лабиринты', art: 'maze-cover' },
 };
 
 const colors = [
@@ -125,6 +127,7 @@ function makeShadowRounds() {
 }
 
 function makeRounds(id) {
+  if (id === 'maze') return mazeRounds();
   if (id === 'dragon') return Array.from({ length: roundCount }, (_, index) => ({
     caught: [], lanes: index < 6 ? 2 : 3, seconds: 7 - index * .22, offset: Math.random(),
     prompt: 'Помоги дракону поймать пять ведьм', clip: 'dragon',
@@ -190,6 +193,12 @@ export function selectModel(game, id) {
 export function play(game, choiceId) {
   const { round } = game;
   if (game.solved || game.finished) return 'ignored';
+
+  if (game.id === 'maze') {
+    const result = walk(round, choiceId);
+    game.solved = result === 'correct';
+    return result;
+  }
 
   if (game.id === 'dragon') {
     if (!Number.isInteger(choiceId) || choiceId < 0 || choiceId >= 5 || round.caught.includes(choiceId)) return 'ignored';
