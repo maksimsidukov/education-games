@@ -1,0 +1,9 @@
+.theme-links { --tint: #ffefd9; --cover: #efd4ad; --accent: #784b3c; }
+.friends-cover, .friend-scene { background: radial-gradient(ellipse at 18% 120%,#c4cd80 0 42%,transparent 43%),radial-gradient(ellipse at 92% 116%,#aac48a 0 42%,transparent 43%),linear-gradient(155deg,#ffdfa4,#ffeed7 64%); }
+.friends-cover::before { content: '🐿️'; position: absolute; left: 18%; bottom: 8%; font-size: 55px; }
+.friends-cover::after { content: '🌰'; position: absolute; left: 56%; top: 10%; padding: 4px 10px; background: #fffdf6; border-radius: 50%; font-size: 28px; }
+.friend-scene { display: flex; justify-content: center; align-items: end; gap: 5%; width: min(100%,480px); height: clamp(95px,27cqh,175px); margin: 0 auto; padding: 6px 12px; border-radius: 22px; border: 2px solid #e6d3ac; }
+.friend-animal { font-size: clamp(60px,19cqh,115px); line-height: 1.15; }
+.friend-thought { position: relative; align-self: start; display: grid; place-items: center; background: #fffdf6; border-radius: 50%; width: clamp(57px,15cqh,94px); aspect-ratio: 1.25; color: #966b50; font-size: clamp(30px,8cqh,50px); font-weight: 700; }
+.friend-thought::after { content: ''; position: absolute; left: 2%; bottom: -7%; width: 20%; height: 20%; background: inherit; border-radius: 50%; box-shadow: -7px 7px 0 -2px #fffdf6; }
+.theme-links .choices { max-width: 480px; }

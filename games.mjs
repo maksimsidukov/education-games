@@ -1,6 +1,7 @@
 import { models } from './models.mjs';
 import { basketRounds, sortBall } from './baskets.mjs';
 import { differenceRounds, spotDifference } from './differences.mjs';
+import { linkRounds } from './links.mjs';
 import { mazeRounds, walk } from './maze.mjs';
 
 export const games = {
@@ -15,6 +16,7 @@ export const games = {
   maze: { title: 'Заячьи тропинки', skill: 'Лабиринты', art: 'maze-cover' },
   baskets: { title: 'Цветные корзинки', skill: 'Сортировка', art: 'baskets-cover' },
   differences: { title: 'Найди отличия', skill: 'Наблюдательность', art: 'differences-cover' },
+  links: { title: 'Что к чему?', skill: 'Связи', art: 'friends-cover' },
 };
 
 const colors = [
@@ -133,6 +135,7 @@ function makeShadowRounds() {
 function makeRounds(id) {
   if (id === 'baskets') return basketRounds(shuffle);
   if (id === 'differences') return differenceRounds(shuffle);
+  if (id === 'links') return linkRounds(shuffle);
   if (id === 'maze') return mazeRounds();
   if (id === 'dragon') return Array.from({ length: roundCount }, (_, index) => ({
     caught: [], lanes: index < 6 ? 2 : 3, seconds: 7 - index * .22, offset: Math.random(),

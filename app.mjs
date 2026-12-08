@@ -5,6 +5,7 @@ import { showDragon } from './dragon.mjs';
 import { showMaze } from './maze.mjs';
 import { showBaskets } from './baskets.mjs';
 import { showDifferences } from './differences.mjs';
+import { showFriend } from './links.mjs';
 
 const $ = id => document.getElementById(id);
 const home = $('home');
@@ -147,6 +148,9 @@ function updateActivity(answer, result) {
     outline.classList.add('filled');
     outline.style.setProperty('--piece', round.target.color);
   }
+  if (id === 'links' && solved) {
+    activity.querySelector('.friend-thought').textContent = round.target.picture;
+  }
   if (id === 'count') {
     const tray = activity.querySelector('.tray');
     const visibleCarrots = 24;
@@ -218,6 +222,7 @@ function renderRound(announce = false) {
     roundProgress();
     return;
   }
+  if (id === 'links') showFriend(activity, round.friend);
   if (id === 'shapes') {
     const target = document.createElement('div');
     target.className = 'outline ' + round.target.id;
