@@ -1,3 +1,5 @@
+import { models } from './models.mjs';
+
 export const games = {
   colors: { title: 'Найди цвет', skill: 'Цвета и формы', art: 'color-pieces' },
   shapes: { title: 'Подбери фигурку', skill: 'Формы', art: 'blocks' },
@@ -5,6 +7,7 @@ export const games = {
   count: { title: 'Угости зайчика', skill: 'Счёт', art: 'carrots' },
   pairs: { title: 'Найди пару', skill: 'Внимание', art: 'cards' },
   shadows: { title: 'Найди тень', skill: 'Силуэты', art: 'shadow-pictures' },
+  builder: { title: 'Собери фигурку', skill: 'Конструктор', art: 'model-cover' },
 };
 
 const colors = [
@@ -121,6 +124,9 @@ function makeShadowRounds() {
 }
 
 function makeRounds(id) {
+  if (id === 'builder') return models.map(() => ({
+    model: null, prompt: 'Выбери фигурку', clip: 'build-pick',
+  }));
   if (id === 'colors') return makeColorRounds();
   if (id === 'shadows') return makeShadowRounds();
 
@@ -165,9 +171,33 @@ export function createGame(id) {
   };
 }
 
+export function selectModel(game, id) {
+  if (game.id !== 'builder' || game.solved || game.finished) return false;
+  const model = models.find(item => item.id === id);
+  if (!model || game.rounds.slice(0, game.position).some(round => round.model === model)) return false;
+  Object.assign(game.round, {
+    model, order: shuffle(model.parts.map((_, index) => index)), placed: [],
+    prompt: 'Перетащи детали на свои места', clip: 'build-place',
+  });
+  return true;
+}
+
 export function play(game, choiceId) {
   const { round } = game;
   if (game.solved || game.finished) return 'ignored';
+
+  if (game.id === 'builder') {
+    const { piece, slot } = choiceId ?? {};
+    const parts = round.model?.parts;
+    if (!Number.isInteger(piece) || !Number.isInteger(slot) || !parts?.[piece] || !parts[slot]) return 'ignored';
+    if (round.placed.some(move => move.piece === piece || move.slot === slot)) return 'ignored';
+    const source = parts[piece];
+    const target = parts[slot];
+    if (['kind', 'color', 'width', 'height'].some(key => source[key] !== target[key])) return 'retry';
+    round.placed.push({ piece, slot });
+    game.solved = round.placed.length === parts.length;
+    return game.solved ? 'correct' : 'progress';
+  }
 
   if (game.id === 'count') {
     if (choiceId === 'check') {

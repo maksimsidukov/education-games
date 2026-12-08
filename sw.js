@@ -1,5 +1,5 @@
 const prefix = 'lapki:' + self.registration.scope + ':';
-const cacheName = prefix + 'v4';
+const cacheName = prefix + 'v5';
 const atScope = path => new URL(path, self.registration.scope).href;
 const indexUrl = atScope('index.html');
 const colors = ['red', 'yellow', 'blue', 'green', 'purple', 'orange', 'pink', 'turquoise'];
@@ -7,12 +7,13 @@ const colorClips = ['circle', 'square', 'triangle', 'rectangle', 'star']
   .flatMap(shape => colors.map(color => 'color-' + shape + '-' + color));
 const assets = new Set([
   indexUrl, atScope('styles.css'), atScope('app.mjs'), atScope('games.mjs'),
+  atScope('models.mjs'), atScope('builder.mjs'), atScope('builder.css'),
   atScope('manifest.webmanifest'), atScope('assets/meadow.jpg'),
   atScope('assets/icon-192.png'), atScope('assets/icon-512.png'),
   ...[
     ...colorClips, 'circle', 'square', 'triangle', 'rectangle', 'star',
     'cat', 'dog', 'cow', 'duck', 'frog',
-    'count-1', 'count-2', 'count-3', 'count-4', 'count-5', 'pairs', 'shadows', 'retry', 'correct', 'finish',
+    'count-1', 'count-2', 'count-3', 'count-4', 'count-5', 'pairs', 'shadows', 'build-pick', 'build-place', 'retry', 'correct', 'finish',
   ].map(clip => atScope('assets/voice/' + clip + '.wav')),
 ]);
 
@@ -56,6 +57,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   url.search = '';
+  url.hash = '';
   const resource = url.href === self.registration.scope && request.mode === 'navigate' ? indexUrl : url.href;
   if (!assets.has(resource)) return;
 

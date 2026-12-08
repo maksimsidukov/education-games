@@ -1,4 +1,6 @@
-import { games, createGame, play, nextRound } from './games.mjs';
+import { games, createGame, play, nextRound, selectModel } from './games.mjs';
+import { modelPicture, showAssembly, showModelMenu } from './builder.mjs';
+import { models } from './models.mjs';
 
 const $ = id => document.getElementById(id);
 const home = $('home');
@@ -20,6 +22,7 @@ let game;
 let scene;
 let installPrompt;
 let advanceTimer;
+let clearAssemblyDrag;
 let sound = true;
 
 const coverArt = {
@@ -37,11 +40,12 @@ for (const [id, { title, skill, art }] of Object.entries(games)) {
   link.href = '#/' + id;
   link.dataset.route = id;
   link.innerHTML = `
-    <div class="card-art ${art}" aria-hidden="true">${coverArt[art]}</div>
+    <div class="card-art ${art}" aria-hidden="true">${coverArt[art] ?? ''}</div>
     <div class="card-info">
       <div><span class="card-skill">${skill}</span><h3>${title}</h3></div>
       <span class="card-play" aria-hidden="true"><i class="play-icon"></i></span>
     </div>`;
+  if (id === 'builder') link.querySelector('.card-art').append(modelPicture(models[0]));
   library.append(link);
 }
 
@@ -151,8 +155,10 @@ function updateActivity(answer, result) {
 }
 
 function renderRound(announce = false) {
+  clearAssemblyDrag?.();
+  clearAssemblyDrag = undefined;
   const { id, round, finished } = game;
-  $('game-title').textContent = games[id].title;
+  $('game-title').textContent = !finished && round.model ? round.model.name : games[id].title;
   board.className = 'game-view theme-' + id;
   feedback.textContent = '';
   feedback.className = 'feedback';
@@ -178,6 +184,29 @@ function renderRound(announce = false) {
   }
 
   $('prompt').textContent = round.prompt;
+  if (id === 'builder') {
+    if (round.model) {
+      clearAssemblyDrag = showAssembly(activity, round, {
+        submit: submitChoice,
+        chooseAgain() {
+          Object.assign(round, { model: null, prompt: 'Выбери фигурку', clip: 'build-pick' });
+          renderRound(true);
+          activity.querySelector('.model-card:enabled')?.focus({ preventScroll: true });
+        },
+      });
+    } else {
+      showModelMenu(activity, game, modelId => {
+        if (selectModel(game, modelId)) {
+          renderRound(true);
+          $('game-title').focus({ preventScroll: true });
+          board.scrollIntoView({ block: 'start' });
+        }
+      });
+    }
+    roundProgress();
+    if (announce) speak(round.clip);
+    return;
+  }
   if (id === 'shapes') {
     const target = document.createElement('div');
     target.className = 'outline ' + round.target.id;
@@ -234,6 +263,7 @@ function renderRoute({ focus = false, announce = false } = {}) {
   const target = location.hash.startsWith('#/') && Object.hasOwn(games, route) ? route : 'home';
   if (scene === target) return;
   scene = target;
+  clearAssemblyDrag?.();
   clearTimeout(advanceTimer);
   audio.pause();
   home.hidden = target !== 'home';
