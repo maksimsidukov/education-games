@@ -1,0 +1,11 @@
+.theme-differences { --tint: #e7f2eb; --cover: #cfebd1; --accent: #387054; }
+.differences-cover { background: linear-gradient(#bfe3f2 54%,#add08b 55%); }
+.differences-cover::before,.differences-cover::after { display: grid; place-items: center; position: absolute; width: 35%; height: 66%; top: 16%; border: 3px solid #fff9e7; border-radius: 12px; background: linear-gradient(#bce5ef 54%,#9cca82 55%); box-shadow: 0 3px 4px #47553629; font-size: 30px; }
+.differences-cover::before { content: '🦋'; left: 13%; transform: rotate(-7deg); }
+.differences-cover::after { content: '🐞'; right: 13%; transform: rotate(7deg); }
+.difference-album { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(5px,1cqw,14px); margin: 0 auto; max-width: 700px; }
+.difference-scene { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: 1fr 1fr; position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.22; align-items: center; padding: 3%; border: 3px solid #fff9e3; border-radius: 18px; box-shadow: 0 3px 0 #afba9a; background: radial-gradient(ellipse at 93% 100%,#ffffff39 0 39%,transparent 40%),radial-gradient(ellipse at 15% 114%,var(--ground) 0 51%,transparent 52%),linear-gradient(to bottom,var(--sky) 49%,var(--ground) 69%); }
+.difference-scene::before { content:''; position:absolute; inset:50% 0 0; z-index:-1; background: radial-gradient(ellipse at center,#fff6 0 10%,transparent 15%) 0 0/19px 13px; }
+.difference-scene button { width: 100%; padding: 0; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; background: transparent; font-size: clamp(25px,5.5cqw,52px); line-height: 1.1; }
+.difference-scene button:disabled { background: #fff3a26b; border-color: #297849; }
+.difference-score { margin-top: 9px; font-weight: 700; color: var(--accent); }

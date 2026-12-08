@@ -4,6 +4,7 @@ import { models } from './models.mjs';
 import { showDragon } from './dragon.mjs';
 import { showMaze } from './maze.mjs';
 import { showBaskets } from './baskets.mjs';
+import { showDifferences } from './differences.mjs';
 
 const $ = id => document.getElementById(id);
 const home = $('home');
@@ -189,7 +190,7 @@ function renderRound(announce = false) {
 
   $('prompt').textContent = round.prompt;
   if (announce) playClip(round.clip);
-  const show = { dragon: showDragon, maze: showMaze, baskets: showBaskets }[id];
+  const show = { dragon: showDragon, maze: showMaze, baskets: showBaskets, differences: showDifferences }[id];
   if (show) {
     cleanUpRound = show(activity, round, submitChoice);
     roundProgress();

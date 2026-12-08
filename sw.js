@@ -1,5 +1,5 @@
 const prefix = 'lapki:' + self.registration.scope + ':';
-const cacheName = prefix + 'v10';
+const cacheName = prefix + 'v11';
 const atScope = path => new URL(path, self.registration.scope).href;
 const indexUrl = atScope('index.html');
 const colors = ['red', 'yellow', 'blue', 'green', 'purple', 'orange', 'pink', 'turquoise'];
@@ -10,6 +10,7 @@ const assets = new Set([
   atScope('models.mjs'), atScope('builder.mjs'), atScope('builder.css'),
   atScope('maze.mjs'), atScope('maze.css'), atScope('landscape.css'),
   atScope('baskets.mjs'), atScope('baskets.css'), atScope('transfer.mjs'),
+  atScope('differences.mjs'), atScope('differences.css'),
   atScope('dragon.mjs'), atScope('dragon.css'), atScope('assets/volcano.jpg'), atScope('assets/flying-witch.png'),
   atScope('manifest.webmanifest'), atScope('assets/meadow.jpg'),
   atScope('assets/icon-192.png'), atScope('assets/icon-512.png'),
