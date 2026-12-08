@@ -1,4 +1,5 @@
 import { models } from './models.mjs';
+import { basketRounds, sortBall } from './baskets.mjs';
 import { mazeRounds, walk } from './maze.mjs';
 
 export const games = {
@@ -11,6 +12,7 @@ export const games = {
   builder: { title: 'Собери фигурку', skill: 'Конструктор', art: 'model-cover' },
   dragon: { title: 'Дракон и вулкан', skill: 'Ловкость', art: 'dragon-cover' },
   maze: { title: 'Заячьи тропинки', skill: 'Лабиринты', art: 'maze-cover' },
+  baskets: { title: 'Цветные корзинки', skill: 'Сортировка', art: 'baskets-cover' },
 };
 
 const colors = [
@@ -127,6 +129,7 @@ function makeShadowRounds() {
 }
 
 function makeRounds(id) {
+  if (id === 'baskets') return basketRounds(shuffle);
   if (id === 'maze') return mazeRounds();
   if (id === 'dragon') return Array.from({ length: roundCount }, (_, index) => ({
     caught: [], lanes: index < 6 ? 2 : 3, seconds: 7 - index * .22, offset: Math.random(),
@@ -193,6 +196,12 @@ export function selectModel(game, id) {
 export function play(game, choiceId) {
   const { round } = game;
   if (game.solved || game.finished) return 'ignored';
+
+  if (game.id === 'baskets') {
+    const result = sortBall(round, choiceId);
+    game.solved = result === 'correct';
+    return result;
+  }
 
   if (game.id === 'maze') {
     const result = walk(round, choiceId);

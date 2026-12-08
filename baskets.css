@@ -1,0 +1,20 @@
+.theme-baskets { --tint: #fff0d4; --cover: #f7dca8; --accent: #85512c; }
+.baskets-cover { background: linear-gradient(165deg, #fff4d2, #efc38e); }
+.baskets-cover::before { content: '🔴 🟡 🔵'; font-size: 30px; transform: rotate(-8deg) translateY(-12px); }
+.baskets-cover::after { position: absolute; content: '🧺'; font-size: 52px; bottom: 1%; }
+.sorting-table { padding: clamp(8px,2cqw,20px); border-radius: 22px; background: linear-gradient(#fff5db 0 52%,#f2d8af 53%,#eacda5); border: 2px solid #e6ca9e; }
+.ball-tray,.wicker-row,.basket-load { display: flex; align-items: center; justify-content: center; }
+.ball-tray { flex-wrap: wrap; gap: 8px; min-height: 65px; padding: 5px; }
+.sorting-ball,.basket-load i { background: radial-gradient(circle at 30% 23%,#fff9 0 6%,transparent 25%),radial-gradient(circle at 40% 32%,var(--paint) 34%,color-mix(in srgb,var(--paint),#341e3c 45%)); }
+.sorting-ball { width: clamp(44px,7cqw,64px); aspect-ratio: 1; border: 0; border-radius: 50%; color: #fff9; font-size: 1.15rem; box-shadow: inset 0 -3px #0001,0 4px 4px #7647222b; touch-action: none; user-select: none; cursor: grab; }
+.sorting-ball:disabled { visibility: hidden; }
+[data-piece][aria-pressed=true]:enabled { outline: 3px solid #416b68; outline-offset: 2px; }
+.piece-lifted { opacity: .35; }
+.transfer-ghost { position: fixed; z-index: 20; pointer-events: none; transform: translate(-50%,-50%); }
+@media (orientation: portrait) and (any-pointer: coarse) { .transfer-ghost { transform: translate(-50%,-50%) rotate(90deg); } }
+.wicker-row { display: grid; grid-template-columns: repeat(var(--bins),minmax(0,1fr)); gap: 6px; margin-top: 12px; }
+.wicker-bin { position: relative; min-width: 0; width: 100%; max-width: 145px; height: clamp(68px,19cqh,110px); justify-self: center; padding: 0; border: 0; background: none; }
+.basket-handle { position: absolute; inset: 0 15% 23%; border: 5px solid var(--paint); border-radius: 50% 50% 12px 12px; }
+.basket-front { position: absolute; inset: 40% 3% 3%; display: grid; place-items: center; border-radius: 5px 5px 30% 30%; border-top: 6px solid var(--paint); color: #fff; text-shadow: 0 1px 2px #46301d; font-size: 1.35rem; background: repeating-linear-gradient(15deg,transparent 0 5px,#583d261e 6px 8px),repeating-linear-gradient(105deg,transparent 0 7px,#fff3 8px 10px),var(--paint); }
+.basket-load { position: absolute; inset: 15% 4% 44%; align-items: end; }
+.basket-load i { width: 25%; max-width: 29px; aspect-ratio: 1; border-radius: 50%; }

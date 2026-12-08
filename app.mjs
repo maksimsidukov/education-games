@@ -3,6 +3,7 @@ import { modelPicture, showAssembly, showModelMenu } from './builder.mjs';
 import { models } from './models.mjs';
 import { showDragon } from './dragon.mjs';
 import { showMaze } from './maze.mjs';
+import { showBaskets } from './baskets.mjs';
 
 const $ = id => document.getElementById(id);
 const home = $('home');
@@ -188,8 +189,8 @@ function renderRound(announce = false) {
 
   $('prompt').textContent = round.prompt;
   if (announce) playClip(round.clip);
-  if (id === 'dragon' || id === 'maze') {
-    const show = id === 'dragon' ? showDragon : showMaze;
+  const show = { dragon: showDragon, maze: showMaze, baskets: showBaskets }[id];
+  if (show) {
     cleanUpRound = show(activity, round, submitChoice);
     roundProgress();
     return;
