@@ -1,0 +1,67 @@
+.theme-dragon { --tint: #e4f2e7; --accent: #286347; --cover: #cfebc3; }
+.dragon-cover, .dragon-field { background: #d7eddd url("./assets/volcano.jpg") center / 100% 100% no-repeat; }
+.dragon-cover::after { content: ''; position: absolute; inset: 3% 30% 42% 33%; background: url("./assets/flying-witch.png") center / contain no-repeat; }
+.theme-dragon .stage { padding: clamp(14px, 3vw, 29px) clamp(6px, 2vw, 20px) 18px; }
+.dragon-field {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(100%, 690px); aspect-ratio: 1.65; min-height: 235px;
+  margin: 4px auto; border: 2px solid #b1cfae; border-radius: 22px;
+  --witch-size: clamp(58px, 14vw, 98px);
+}
+.witch-counter {
+  position: absolute; z-index: 4; left: 8px; bottom: 8px;
+  display: flex; align-items: center; gap: 7px; padding: 5px 10px;
+  background: #fffaf0ed; border-radius: 12px; color: #473251; font-weight: 700; font-size: .88rem;
+  pointer-events: none;
+}
+.witch-flight { position: absolute; z-index: 2; width: var(--witch-size); height: var(--witch-size); animation: witch-cross 7s ease-in-out infinite alternate; }
+@keyframes witch-cross { from { left: 2%; } to { left: calc(98% - var(--witch-size)); } }
+.flying-witch {
+  position: relative; display: block; width: 100%; height: 100%; padding: 0;
+  border: none; background: transparent; border-radius: 50%; user-select: none; touch-action: manipulation;
+}
+.flying-witch img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px #3a28493d); }
+.witch-flight:has(:focus-visible), .witch-flight:has(:active), .witch-flight.caught { animation-play-state: paused; }
+.caught .flying-witch {
+  background: radial-gradient(circle at 30% 18%, white 0 3%, #fff0 7%), radial-gradient(circle, #dffbff22 42%, #b8fffbba 87%);
+  box-shadow: inset 0 0 0 3px #d5fff3, 0 0 13px #d8fff6;
+  animation: bubble-rise .46s ease-out both;
+}
+@keyframes bubble-rise { from { transform: scale(.85); } 50% { transform: translateY(-4px) scale(1.05); } to { transform: translateY(-20px) scale(.85); opacity: .14; } }
+.dragon-spell {
+  position: absolute; z-index: 1; pointer-events: none; left: 25.8%; top: 58.5%; height: 4px;
+  border-radius: 50%; transform-origin: left center; opacity: 0;
+  background: linear-gradient(90deg, transparent, #b5fff1 28%, #fff7c0); box-shadow: 0 0 9px #baffeb;
+}
+.eruption { display: none; position: absolute; inset: 0; pointer-events: none; }
+.erupting .eruption { display: block; }
+.lava-fountain {
+  position: absolute; left: 68.5%; bottom: 53.2%; width: 24%; height: 34%; transform-origin: bottom;
+  clip-path: polygon(37% 100%, 23% 60%, 5% 29%, 34% 50%, 21% 7%, 44% 45%, 50% 0, 60% 51%, 79% 11%, 72% 54%, 97% 34%, 76% 75%, 63% 100%);
+  background: radial-gradient(ellipse at 50% 100%, #fff4ad 8%, #ffbd36 35%, #fe6b28 62%, #d34447);
+  animation: lava-surge .7s ease-in-out infinite alternate;
+}
+@keyframes lava-surge { from { transform: scale(.8, .63); } to { transform: scale(1.06,1.08); } }
+.lava-flow {
+  position: absolute; top: 45.7%; left: 65%; width: 18%; height: 25%;
+  background: linear-gradient(#ffc54f,#ff7136 68%,#ffb247);
+  clip-path: polygon(90% 0,100% 0,83% 22%,76% 24%,64% 55%,56% 52%,34% 81%,0 100%,28% 76%,52% 43%,61% 45%,70% 18%,79% 18%);
+  transform-origin: top; animation: lava-down .85s ease-out both;
+}
+@keyframes lava-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.lava-drop {
+  position: absolute; left: 80.6%; top: 46%; width: 8px; height: 12px; border-radius: 50%;
+  background: #ffba37; box-shadow: inset 2px 1px #fff3a3, 0 0 5px #ff692e;
+  animation: lava-spark 1s ease-out infinite both;
+}
+@keyframes lava-spark {
+  0% { opacity: 0; transform: scale(.25); } 15% { opacity: 1; }
+  70% { transform: translate(var(--dx), var(--dy)); }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 22px)) scale(.65); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .witch-flight { animation: none; left: 32%; }
+  .witch-flight:nth-of-type(even) { left: 65%; }
+  .caught .flying-witch, .lava-fountain, .lava-flow { animation: none; }
+  .lava-drop { animation: none; transform: translate(var(--dx), var(--dy)); }
+}

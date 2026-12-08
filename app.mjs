@@ -1,6 +1,7 @@
 import { games, createGame, play, nextRound, selectModel } from './games.mjs';
 import { modelPicture, showAssembly, showModelMenu } from './builder.mjs';
 import { models } from './models.mjs';
+import { showDragon } from './dragon.mjs';
 
 const $ = id => document.getElementById(id);
 const home = $('home');
@@ -22,7 +23,7 @@ let game;
 let scene;
 let installPrompt;
 let advanceTimer;
-let clearAssemblyDrag;
+let cleanUpRound;
 let sound = true;
 
 const coverArt = {
@@ -155,8 +156,8 @@ function updateActivity(answer, result) {
 }
 
 function renderRound(announce = false) {
-  clearAssemblyDrag?.();
-  clearAssemblyDrag = undefined;
+  cleanUpRound?.();
+  cleanUpRound = undefined;
   const { id, round, finished } = game;
   $('game-title').textContent = !finished && round.model ? round.model.name : games[id].title;
   board.className = 'game-view theme-' + id;
@@ -184,9 +185,15 @@ function renderRound(announce = false) {
   }
 
   $('prompt').textContent = round.prompt;
+  if (id === 'dragon') {
+    cleanUpRound = showDragon(activity, round, submitChoice);
+    roundProgress();
+    if (announce) speak(round.clip);
+    return;
+  }
   if (id === 'builder') {
     if (round.model) {
-      clearAssemblyDrag = showAssembly(activity, round, {
+      cleanUpRound = showAssembly(activity, round, {
         submit: submitChoice,
         chooseAgain() {
           Object.assign(round, { model: null, prompt: 'Выбери фигурку', clip: 'build-pick' });
@@ -263,7 +270,7 @@ function renderRoute({ focus = false, announce = false } = {}) {
   const target = location.hash.startsWith('#/') && Object.hasOwn(games, route) ? route : 'home';
   if (scene === target) return;
   scene = target;
-  clearAssemblyDrag?.();
+  cleanUpRound?.();
   clearTimeout(advanceTimer);
   audio.pause();
   home.hidden = target !== 'home';
@@ -296,7 +303,7 @@ function submitChoice(answer, button) {
   const messages = {
     retry: 'Попробуй ещё раз',
     matched: 'Есть пара!',
-    correct: 'Здорово!',
+    correct: game.id === 'dragon' ? 'Пять ведьм! Вулкан проснулся!' : 'Здорово!',
   };
   feedback.textContent = messages[result] ?? '';
   feedback.className = 'feedback ' + result;
@@ -304,11 +311,12 @@ function submitChoice(answer, button) {
     next.textContent = game.position + 1 === game.rounds.length ? 'Готово' : 'Дальше';
     next.hidden = false;
     next.focus({ preventScroll: true });
-    advanceTimer = setTimeout(advanceLevel, successPauseMs);
+    advanceTimer = setTimeout(advanceLevel, game.id === 'dragon' ? 3000 : successPauseMs);
   } else if (button.disabled) {
     activity.querySelector('button[data-choice]:not(:disabled)')?.focus({ preventScroll: true });
   }
-  if (result === 'correct' || result === 'retry') speak(result);
+  if (game.id === 'dragon') speak(game.solved ? 'eruption' : 'bubble');
+  else if (result === 'correct' || result === 'retry') speak(result);
 }
 
 activity.addEventListener('click', event => {

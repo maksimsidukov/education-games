@@ -8,6 +8,7 @@ export const games = {
   pairs: { title: 'Найди пару', skill: 'Внимание', art: 'cards' },
   shadows: { title: 'Найди тень', skill: 'Силуэты', art: 'shadow-pictures' },
   builder: { title: 'Собери фигурку', skill: 'Конструктор', art: 'model-cover' },
+  dragon: { title: 'Дракон и вулкан', skill: 'Ловкость', art: 'dragon-cover' },
 };
 
 const colors = [
@@ -124,6 +125,10 @@ function makeShadowRounds() {
 }
 
 function makeRounds(id) {
+  if (id === 'dragon') return Array.from({ length: roundCount }, (_, index) => ({
+    caught: [], lanes: index < 6 ? 2 : 3, seconds: 7 - index * .22, offset: Math.random(),
+    prompt: 'Помоги дракону поймать пять ведьм', clip: 'dragon',
+  }));
   if (id === 'builder') return models.map(() => ({
     model: null, prompt: 'Выбери фигурку', clip: 'build-pick',
   }));
@@ -185,6 +190,14 @@ export function selectModel(game, id) {
 export function play(game, choiceId) {
   const { round } = game;
   if (game.solved || game.finished) return 'ignored';
+
+  if (game.id === 'dragon') {
+    if (!Number.isInteger(choiceId) || choiceId < 0 || choiceId >= 5 || round.caught.includes(choiceId)) return 'ignored';
+    if (choiceId >= round.lanes && !round.caught.includes(choiceId - round.lanes)) return 'ignored';
+    round.caught.push(choiceId);
+    game.solved = round.caught.length === 5;
+    return game.solved ? 'correct' : 'progress';
+  }
 
   if (game.id === 'builder') {
     const { piece, slot } = choiceId ?? {};
