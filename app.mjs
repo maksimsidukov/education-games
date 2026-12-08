@@ -78,8 +78,8 @@ function updateClue() {
   clue.hidden = !message || sound;
 }
 
-function speak(clip) {
-  if (!sound) return;
+function playClip(clip) {
+  if (!sound || !clip) return;
   const url = new URL('./assets/voice/' + clip + '.wav', import.meta.url).href;
   if (audio.src !== url) audio.src = url;
   audio.currentTime = 0;
@@ -169,7 +169,7 @@ function renderRound(announce = false) {
   check.hidden = id !== 'count' || finished;
   check.disabled = false;
   again.hidden = finishHome.hidden = !finished;
-  replay.hidden = finished;
+  replay.hidden = finished || !round.clip;
   activity.replaceChildren();
   updateClue();
 
@@ -182,16 +182,16 @@ function renderRound(announce = false) {
     activity.append(celebration);
     roundProgress();
     again.focus();
-    speak('finish');
+    if (round.clip) playClip('finish');
     return;
   }
 
   $('prompt').textContent = round.prompt;
+  if (announce) playClip(round.clip);
   if (id === 'dragon' || id === 'maze') {
     const show = id === 'dragon' ? showDragon : showMaze;
     cleanUpRound = show(activity, round, submitChoice);
     roundProgress();
-    if (announce) speak(round.clip);
     return;
   }
   if (id === 'builder') {
@@ -199,7 +199,7 @@ function renderRound(announce = false) {
       cleanUpRound = showAssembly(activity, round, {
         submit: submitChoice,
         chooseAgain() {
-          Object.assign(round, { model: null, prompt: 'Выбери фигурку', clip: 'build-pick' });
+          Object.assign(round, { model: null, prompt: 'Выбери фигурку' });
           renderRound(true);
           activity.querySelector('.model-card:enabled')?.focus({ preventScroll: true });
         },
@@ -214,7 +214,6 @@ function renderRound(announce = false) {
       });
     }
     roundProgress();
-    if (announce) speak(round.clip);
     return;
   }
   if (id === 'shapes') {
@@ -239,7 +238,6 @@ function renderRound(announce = false) {
       <button type="button" class="pill" data-choice="take" aria-label="Убрать морковку"><b aria-hidden="true">−</b> Морковка</button>`;
     activity.append(basket, controls);
     updateActivity();
-    if (announce) speak(round.clip);
     return;
   }
   if (id === 'animals') {
@@ -265,7 +263,6 @@ function renderRound(announce = false) {
   choices.append(...round.choices.map(makeChoice));
   activity.append(choices);
   updateActivity();
-  if (announce) speak(round.clip);
 }
 
 function renderRoute({ focus = false, announce = false } = {}) {
@@ -286,7 +283,7 @@ function renderRoute({ focus = false, announce = false } = {}) {
     renderRound(announce);
     if (focus) $('game-title').focus({ preventScroll: true });
   }
-  window.scrollTo(0, 0);
+  $('app-viewport').scrollTo(0, 0);
 }
 
 document.addEventListener('click', event => {
@@ -318,8 +315,8 @@ function submitChoice(answer, button) {
   } else if (button.disabled) {
     activity.querySelector('button[data-choice]:not(:disabled)')?.focus({ preventScroll: true });
   }
-  if (game.id === 'dragon') speak(game.solved ? 'eruption' : 'bubble');
-  else if (result === 'correct' || result === 'retry') speak(result);
+  if (game.id === 'dragon') playClip(game.solved ? 'eruption' : 'bubble');
+  else if (game.round.clip && (result === 'correct' || result === 'retry')) playClip(result);
 }
 
 activity.addEventListener('click', event => {
@@ -332,7 +329,7 @@ function advanceLevel() {
   if (!game || !nextRound(game)) return;
   const focusReplay = document.activeElement === next;
   renderRound(true);
-  if (focusReplay && !game.finished) replay.focus({ preventScroll: true });
+  if (focusReplay && !game.finished) (replay.hidden ? $('game-title') : replay).focus({ preventScroll: true });
 }
 
 next.addEventListener('click', advanceLevel);
@@ -348,14 +345,14 @@ again.addEventListener('click', () => {
 replay.addEventListener('click', () => {
   if (!sound) setSound(true);
   updateClue();
-  speak(game.round.clip);
+  playClip(game.round.clip);
 });
 
 soundToggle.addEventListener('click', () => {
   setSound(!sound);
   updateClue();
   if (!sound) audio.pause();
-  if (sound && game && !game.finished) speak(game.round.clip);
+  if (sound && game && !game.finished) playClip(game.round.clip);
 });
 
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) install.hidden = true;

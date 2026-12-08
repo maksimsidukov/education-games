@@ -1,0 +1,68 @@
+#app-viewport {
+  position: fixed; inset: 0; overflow: auto; overscroll-behavior: contain;
+  container: screen / size;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (orientation: portrait) and (any-pointer: coarse) {
+  #app-viewport {
+    --quarter-turn: 1;
+    inset: 0 auto auto 100%;
+    width: 100vh; height: 100vw;
+    width: 100dvh; height: 100dvw;
+    transform: rotate(90deg); transform-origin: top left;
+    padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top);
+  }
+  .block-ghost { transform: translate(-50%, -50%) rotate(90deg); }
+  dialog[open] {
+    inset: 50% auto auto 50%; margin: 0; width: min(440px, 85dvh);
+    max-width: none; max-height: 92dvw; transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+@container screen (orientation: landscape) and (max-height: 590px) {
+  .shell { width: min(100% - 16px, 1100px); padding-bottom: 6px; position: relative; }
+  .site-header { padding-block: 4px; }
+  .hero { min-height: 190px; }
+  .hero-content { padding-block: 16px; }
+  .hero h1 { font-size: 3.25rem; }
+  .library { margin-top: 16px; }
+  .shell:has(#game:not([hidden])) .site-header {
+    position: absolute; top: 0; right: 0; z-index: 1;
+  }
+  .shell:has(#game:not([hidden])) :is(.wordmark, #install, .sound-label) { display: none; }
+  .game-view { max-width: none; }
+  .game-top { height: 52px; margin: 0; padding-right: 58px; }
+  #sound-toggle, .back-link { min-width: 44px; min-height: 44px; }
+  .game-view .stage {
+    --field-height: calc(100cqh - 84px);
+    display: grid; grid-template-columns: minmax(138px, 27%) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr; column-gap: 12px;
+    min-height: calc(100cqh - 60px); padding: 8px; border-radius: 20px;
+  }
+  .round-info { grid-area: 1 / 1; align-self: end; }
+  .round-result { grid-area: 2 / 1; align-self: start; }
+  #activity { grid-area: 1 / 2 / 3; align-self: center; min-width: 0; }
+  .game-title { font-size: clamp(1.3rem, 3.2cqw, 2rem); }
+  .prompt { margin: 8px 0; font-size: 1rem; }
+  .feedback { min-height: 0; margin: 6px 0; }
+  .stage-actions { min-height: 0; gap: 5px; }
+  .choices { width: min(100%, 480px); margin-block: 6px; gap: 6px; }
+  .choice { aspect-ratio: auto; height: clamp(46px, 20cqh, 96px); }
+  .choice .piece { width: min(65%, 11cqh); }
+  .choice .picture, .shadow-target .picture { font-size: clamp(24px, 11cqh, 48px); }
+  .outline, .shadow-target { max-height: 17cqh; max-width: 22cqh; margin-block: 3px; }
+  .outline:not(.rectangle) { width: 17cqh; }
+  .shadow-target .piece { max-width: 12cqh; }
+  .dragon-field { width: min(100%, var(--field-height) * 1.65); min-height: 0; --witch-size: clamp(48px, 19cqh, 88px); }
+  .rabbit-maze { width: min(100%, var(--columns) * 70px, var(--field-height) * var(--columns) / var(--rows)); margin-block: 0; }
+  .assembly { margin-top: 0; }
+  .assembly-meta { margin-bottom: 4px; }
+  .assembly-work { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6px; }
+  .assembly-board { width: min(100%, (var(--field-height) - 48px) * 1.5); justify-self: center; }
+  .block-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .tray-block { min-height: 44px; }
+  .model-gallery { margin: 0; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 6px; }
+  .model-card { padding: 4px; font-size: .88rem; }
+  .model-card .model-picture { max-width: 75px; }
+}

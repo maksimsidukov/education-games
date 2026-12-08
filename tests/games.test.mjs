@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createGame, play, nextRound } from '../games.mjs';
+import { createGame, games, play, nextRound, selectModel } from '../games.mjs';
+
+test('only colors, animal sounds and counting need spoken clues', () => {
+  for (const id of Object.keys(games)) {
+    const game = createGame(id);
+    const needsVoice = ['colors', 'animals', 'count'].includes(id);
+    assert.ok(game.rounds.every(round => Boolean(round.clip) === needsVoice), id);
+    if (id === 'builder') {
+      assert.equal(selectModel(game, 'boat'), true);
+      assert.equal(game.round.clip, undefined);
+    }
+  }
+});
 
 test('choosing a wrong figure allows a retry and success counts just once', () => {
   const game = createGame('colors');
@@ -20,7 +32,6 @@ test('shapes and sounds offer a unique, playable answer for ten rounds', () => {
     const game = createGame(id);
     for (let index = 0; index < 10; index++) {
       assert.equal(game.round.choices.filter(choice => choice.id === game.round.target.id).length, 1);
-      assert.ok(game.round.clip);
       assert.equal(play(game, game.round.target.id), 'correct');
       assert.equal(nextRound(game), true);
     }

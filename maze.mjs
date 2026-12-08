@@ -17,7 +17,7 @@ export function mazeRounds() {
     const rabbit = tiles.indexOf('S');
     return {
       tiles, width: rows[0].length, rabbit, goal: tiles.indexOf('G'),
-      prompt: 'Проведи зайчика к морковке', clip: 'maze',
+      prompt: 'Проведи зайчика к морковке',
     };
   });
 }

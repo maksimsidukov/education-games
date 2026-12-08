@@ -8,10 +8,10 @@
   background: #ffe3a2;
   clip-path: polygon(0 56%, 33% 56%, 33% 14%, 72% 14%, 72% 57%, 100% 57%, 100% 83%, 60% 83%, 60% 41%, 45% 41%, 45% 84%, 0 84%);
 }
-.maze-cover span { font-size: clamp(32px, 5vw, 58px); line-height: 1; bottom: 17%; }
+.maze-cover span { font-size: clamp(32px, 5cqw, 58px); line-height: 1; bottom: 17%; }
 .maze-cover span:first-of-type { left: 10%; transform: scaleX(-1); }
-.maze-cover span:last-of-type { right: 7%; font-size: clamp(28px, 4vw, 46px); }
-.theme-maze .stage { padding-inline: clamp(7px, 3vw, 28px); }
+.maze-cover span:last-of-type { right: 7%; font-size: clamp(28px, 4cqw, 46px); }
+.theme-maze .stage { padding-inline: clamp(7px, 3cqw, 28px); }
 .rabbit-maze {
   position: relative; display: grid;
   grid-template-columns: repeat(var(--columns), 1fr);
@@ -32,7 +32,7 @@
 .maze-path.walked::before {
   content: ''; width: 10%; aspect-ratio: 1; border-radius: 50%; background: #d3a773; box-shadow: 5px -5px #d3a773;
 }
-.maze-bunny, .maze-path span { font-size: clamp(26px, 7vw, 46px); line-height: 1; pointer-events: none; }
+.maze-bunny, .maze-path span { font-size: clamp(26px, 7cqw, 46px); line-height: 1; pointer-events: none; }
 .maze-bunny {
   display: grid; place-items: center; position: absolute; top: 0; left: 0; z-index: 2;
   width: calc(100% / var(--columns)); height: calc(100% / var(--rows));

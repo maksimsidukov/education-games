@@ -1,12 +1,12 @@
 .theme-dragon { --tint: #e4f2e7; --accent: #286347; --cover: #cfebc3; }
 .dragon-cover, .dragon-field { background: #d7eddd url("./assets/volcano.jpg") center / 100% 100% no-repeat; }
 .dragon-cover::after { content: ''; position: absolute; inset: 3% 30% 42% 33%; background: url("./assets/flying-witch.png") center / contain no-repeat; }
-.theme-dragon .stage { padding: clamp(14px, 3vw, 29px) clamp(6px, 2vw, 20px) 18px; }
+.theme-dragon .stage { padding: clamp(14px, 3cqw, 29px) clamp(6px, 2cqw, 20px) 18px; }
 .dragon-field {
   position: relative; isolation: isolate; overflow: hidden;
   width: min(100%, 690px); aspect-ratio: 1.65; min-height: 235px;
   margin: 4px auto; border: 2px solid #b1cfae; border-radius: 22px;
-  --witch-size: clamp(58px, 14vw, 98px);
+  --witch-size: clamp(58px, 14cqw, 98px);
 }
 .witch-counter {
   position: absolute; z-index: 4; left: 8px; bottom: 8px;
@@ -15,24 +15,28 @@
   pointer-events: none;
 }
 .witch-flight { position: absolute; z-index: 2; width: var(--witch-size); height: var(--witch-size); animation: witch-cross 7s ease-in-out infinite alternate; }
-@keyframes witch-cross { from { left: 2%; } to { left: calc(98% - var(--witch-size)); } }
+@keyframes witch-cross { from { left: 32%; } to { left: calc(98% - var(--witch-size)); } }
 .flying-witch {
   position: relative; display: block; width: 100%; height: 100%; padding: 0;
-  border: none; background: transparent; border-radius: 50%; user-select: none; touch-action: manipulation;
+  border: none; background: transparent; border-radius: 50%; user-select: none; touch-action: none; cursor: grab;
 }
 .flying-witch img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px #3a28493d); }
-.witch-flight:has(:focus-visible), .witch-flight:has(:active), .witch-flight.caught { animation-play-state: paused; }
+.witch-flight:has(:focus-visible), .witch-flight.carried { animation-play-state: paused; }
+.witch-flight.carried { z-index: 3; }
+.carried .flying-witch { cursor: grabbing; }
+.witch-flight.caught { animation: none; left: 19%; top: 62% !important; transform: translate(-50%, -50%); }
 .caught .flying-witch {
   background: radial-gradient(circle at 30% 18%, white 0 3%, #fff0 7%), radial-gradient(circle, #dffbff22 42%, #b8fffbba 87%);
   box-shadow: inset 0 0 0 3px #d5fff3, 0 0 13px #d8fff6;
   animation: bubble-rise .46s ease-out both;
 }
 @keyframes bubble-rise { from { transform: scale(.85); } 50% { transform: translateY(-4px) scale(1.05); } to { transform: translateY(-20px) scale(.85); opacity: .14; } }
-.dragon-spell {
-  position: absolute; z-index: 1; pointer-events: none; left: 25.8%; top: 58.5%; height: 4px;
-  border-radius: 50%; transform-origin: left center; opacity: 0;
-  background: linear-gradient(90deg, transparent, #b5fff1 28%, #fff7c0); box-shadow: 0 0 9px #baffeb;
+.dragon-nest {
+  position: absolute; left: 1%; top: 42%; width: 36%; height: 55%;
+  border: 3px dashed transparent; border-radius: 48%; padding: 0; background: transparent;
 }
+.dragon-nest:enabled { border-color: #fff3bb; box-shadow: 0 0 0 3px #567e51aa; }
+.dragon-nest.in-range { background: #d7ffd840; border-style: solid; }
 .eruption { display: none; position: absolute; inset: 0; pointer-events: none; }
 .erupting .eruption { display: block; }
 .lava-fountain {
@@ -61,7 +65,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .witch-flight { animation: none; left: 32%; }
-  .witch-flight:nth-of-type(even) { left: 65%; }
+  .witch-flight:nth-of-type(even):not(.caught) { left: 65%; }
   .caught .flying-witch, .lava-fountain, .lava-flow { animation: none; }
   .lava-drop { animation: none; transform: translate(var(--dx), var(--dy)); }
 }

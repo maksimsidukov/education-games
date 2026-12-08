@@ -160,12 +160,12 @@ export function showAssembly(host, round, { submit, chooseAgain }) {
     if (drag?.pointer !== event.pointerId) return;
     if (!drag.ghost) {
       if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 4) return;
-      const box = sockets[drag.index].getBoundingClientRect();
+      const slot = sockets[drag.index];
       drag.ghost = artwork(model.parts[drag.index]);
       drag.ghost.classList.add('block-ghost');
-      drag.ghost.style.width = box.width + 'px';
-      drag.ghost.style.height = box.height + 'px';
-      panel.append(drag.ghost);
+      drag.ghost.style.width = slot.offsetWidth + 'px';
+      drag.ghost.style.height = slot.offsetHeight + 'px';
+      document.body.append(drag.ghost);
     }
     drag.ghost.style.left = event.clientX + 'px';
     drag.ghost.style.top = event.clientY + 'px';

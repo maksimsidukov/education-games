@@ -73,7 +73,7 @@
 .tray-block:disabled { border-style: dashed; box-shadow: none; background: transparent; cursor: default; }
 .tray-block:disabled .block-art { visibility: hidden; }
 .block-ghost { position: fixed; z-index: 20; transform: translate(-50%, -50%); opacity: .88; }
-@media (max-width: 640px) {
+@container screen (max-width: 640px) {
   .assembly-work { grid-template-columns: 1fr; gap: 8px; }
   .assembly-board { width: min(100%, 300px); justify-self: center; }
   .block-tray { grid-template-columns: repeat(3, minmax(0, 1fr)); }

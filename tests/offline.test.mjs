@@ -34,8 +34,8 @@ test('GitHub Pages precaches every possible spoken prompt from the project subdi
   });
   const clips = new Set([
     ...colorFigures.map(figure => figure.id),
-    ...Object.keys(games).flatMap(id => createGame(id).rounds.map(round => round.clip)),
-    'retry', 'correct', 'finish',
+    ...Object.keys(games).flatMap(id => createGame(id).rounds.map(round => round.clip).filter(Boolean)),
+    'bubble', 'eruption', 'retry', 'correct', 'finish',
   ]);
   assert.equal(colorFigures.length, 40);
   assert.equal(colorFigures.find(({ id }) => id === 'color-star-blue').prompt, 'Нажми на синюю звезду');

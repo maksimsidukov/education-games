@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="./builder.css">
   <link rel="stylesheet" href="./dragon.css">
   <link rel="stylesheet" href="./maze.css">
+  <link rel="stylesheet" href="./landscape.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
+  <div id="app-viewport">
   <div class="shell">
     <header class="site-header">
       <a class="wordmark" href="#" data-route="home">
@@ -62,20 +64,24 @@
           <div class="rounds" id="rounds" role="img"></div>
         </div>
         <div class="stage">
-          <h1 class="game-title" id="game-title" tabindex="-1"></h1>
-          <p class="prompt" id="prompt"></p>
-          <button class="pill replay" id="replay" type="button" aria-describedby="sound-clue">
-            <span class="speaker-icon" aria-hidden="true"></span>
-            Послушать
-          </button>
-          <p class="sound-clue" id="sound-clue" hidden></p>
+          <div class="round-info">
+            <h1 class="game-title" id="game-title" tabindex="-1"></h1>
+            <p class="prompt" id="prompt"></p>
+            <button class="pill replay" id="replay" type="button" aria-describedby="sound-clue">
+              <span class="speaker-icon" aria-hidden="true"></span>
+              Послушать
+            </button>
+            <p class="sound-clue" id="sound-clue" hidden></p>
+          </div>
           <div id="activity"></div>
-          <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
-          <button class="primary" id="check" type="button" hidden>Проверить</button>
-          <div class="stage-actions">
-            <button class="primary" id="next" type="button" hidden>Дальше</button>
-            <button class="primary" id="again" type="button" hidden>Играть ещё</button>
-            <a class="pill" id="finish-home" data-route="home" href="#" hidden>Все игры</a>
+          <div class="round-result">
+            <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
+            <button class="primary" id="check" type="button" hidden>Проверить</button>
+            <div class="stage-actions">
+              <button class="primary" id="next" type="button" hidden>Дальше</button>
+              <button class="primary" id="again" type="button" hidden>Играть ещё</button>
+              <a class="pill" id="finish-home" data-route="home" href="#" hidden>Все игры</a>
+            </div>
           </div>
         </div>
       </section>
@@ -86,6 +92,7 @@
       <p>Откройте меню браузера и выберите «Установить приложение». На iPhone в Safari нажмите «Поделиться», затем «На экран „Домой“».</p>
       <form method="dialog"><button type="submit" class="primary">Понятно</button></form>
     </dialog>
+  </div>
   </div>
 </body>
 </html>

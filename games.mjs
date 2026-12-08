@@ -122,7 +122,7 @@ function makeShadowRounds() {
     const target = order[Math.floor(index / 2)];
     const pool = order.slice(0, 3 + difficulty(index));
     const choices = shuffle(pool);
-    return { target, choices, prompt: 'Найди тень картинки', clip: 'shadows' };
+    return { target, choices, prompt: 'Найди тень картинки' };
   });
 }
 
@@ -130,10 +130,10 @@ function makeRounds(id) {
   if (id === 'maze') return mazeRounds();
   if (id === 'dragon') return Array.from({ length: roundCount }, (_, index) => ({
     caught: [], lanes: index < 6 ? 2 : 3, seconds: 7 - index * .22, offset: Math.random(),
-    prompt: 'Помоги дракону поймать пять ведьм', clip: 'dragon',
+    prompt: 'Перетащи пять ведьм к дракону',
   }));
   if (id === 'builder') return models.map(() => ({
-    model: null, prompt: 'Выбери фигурку', clip: 'build-pick',
+    model: null, prompt: 'Выбери фигурку',
   }));
   if (id === 'colors') return makeColorRounds();
   if (id === 'shadows') return makeShadowRounds();
@@ -154,7 +154,7 @@ function makeRounds(id) {
       const cards = [...items, ...items].map((card, index) => ({ ...card, id: 'card-' + index }));
       return {
         choices: shuffle(cards), matched: [], selected: null,
-        prompt: 'Найди две одинаковые картинки', clip: 'pairs',
+        prompt: 'Найди две одинаковые картинки',
       };
     });
   }
@@ -166,7 +166,7 @@ function makeRounds(id) {
     pool[4], ...shuffle(pool.slice(0, 4)).slice(0, 3),
   ];
   return order.map((target, index) => ({
-    target, prompt, clip: target.id,
+    target, prompt, clip: id === 'animals' ? target.id : undefined,
     choices: shuffle(pool.slice(0, 3 + difficulty(index))),
   }));
 }
@@ -185,7 +185,7 @@ export function selectModel(game, id) {
   if (!model || game.rounds.slice(0, game.position).some(round => round.model === model)) return false;
   Object.assign(game.round, {
     model, order: shuffle(model.parts.map((_, index) => index)), placed: [],
-    prompt: 'Перетащи детали на свои места', clip: 'build-place',
+    prompt: 'Перетащи детали на свои места',
   });
   return true;
 }
